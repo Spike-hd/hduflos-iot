@@ -24,4 +24,4 @@ spec:
       volumes:
       - name: html-volume
         configMap:
-          name: app1-config # On lie le ConfigMap créé au-dessus à ce volume
+          name: app2-config # On lie le ConfigMap créé au-dessus à ce volume
