@@ -14,7 +14,14 @@ spec:
         app: wil-app
     spec:
       containers:
-      - name: wil-app
-        image: wil42/playground:v1
+      - name: app1-nginx
+        image: nginx:alpine
         ports:
-          - containerPort: 8888
+          - containerPort: 80
+        volumeMounts:
+        - name: html-volume
+          mountPath: /usr/share/nginx/html # Dossier où Nginx lit ses pages web
+      volumes:
+      - name: html-volume
+        configMap:
+          name: app1-config # On lie le ConfigMap créé au-dessus à ce volume

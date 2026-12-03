@@ -1,0 +1,173 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app2-config
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="theme-color" content="#0e151d">
+      <meta name="description" content="App 2 — three replicas, one application, powered by Kubernetes.">
+      <title>App 2 — Hello, scale.</title>
+      <style>
+        :root { color-scheme: dark; --bg: #0e151d; --surface: #172230; --line: #ffffff20; --text: #f0f3e9; --muted: #a5b5c5; --accent: #79cfff; }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 32px; }
+        body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.6; }
+        button, a { -webkit-tap-highlight-color: transparent; }
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; cursor: pointer; }
+        a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
+        ::selection { background: var(--accent); color: var(--bg); }
+        .shell { max-width: 1280px; padding: 0 56px; margin: auto; }
+        .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+        .eyebrow { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; }
+        .muted { color: var(--muted); }
+        header { min-height: 104px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); }
+        .brand { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 750; letter-spacing: -.06em; }
+        .brand svg { width: 30px; height: 34px; color: var(--accent); }
+        .header-note { color: var(--muted); font-size: 14px; letter-spacing: .04em; }
+        .header-note span { color: var(--text); }
+        .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; min-height: 620px; padding: 72px 0 64px; }
+        .kicker { display: flex; gap: 12px; align-items: center; color: var(--accent); margin: 0 0 28px; }
+        .kicker::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+        h1 { font-size: clamp(60px, 6.7vw, 92px); font-weight: 600; letter-spacing: -.075em; line-height: 1.03; margin: 0 0 28px; }
+        h1 em { font-style: normal; color: var(--accent); }
+        .intro { max-width: 390px; color: var(--muted); font-size: 18px; line-height: 1.7; margin: 0 0 32px; }
+        .cta { display: inline-flex; align-items: center; justify-content: center; padding: 13px 22px; background: var(--accent); border: 1px solid var(--accent); color: var(--bg); border-radius: 6px; font-weight: 650; transition: background .2s, transform .2s; }
+        .cta:hover { background: #b5e7ff; transform: translateY(-2px); }
+        .hero-meta { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: 14px; }
+        .hero-meta span + span::before { content: "/"; margin-right: 20px; color: #63788e; }
+        .visual { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 16px; background: radial-gradient(ellipse at 50% 50%, #254359 0%, #192b3b 45%, #111c27 75%); overflow: hidden; }
+        .visual::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(#ffffff06 1px, transparent 1px), linear-gradient(90deg, #ffffff06 1px, transparent 1px); background-size: 28px 28px; }
+        .visual-top, .visual-bottom { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 24px; color: #b6c8d8; font-size: 12px; letter-spacing: .08em; }
+        .visual-top { border-bottom: 1px solid #ffffff0a; }
+        .visual-top b { font-weight: 400; color: var(--accent); }
+        .diagram { position: relative; display: block; width: 100%; height: auto; }
+        .visual-bottom { border-top: 1px solid #ffffff0a; letter-spacing: 0; font-size: 14px; }
+        .visual-bottom span:last-child { color: var(--accent); }
+        .packet { animation: travel 4s ease-in-out infinite; }
+        @keyframes travel { 0%, 15% { transform: translateY(0); opacity: 0; } 25% { opacity: 1; } 75% { opacity: 1; } 90%, 100% { transform: translateY(134px); opacity: 0; } }
+        .route { border-top: 1px solid var(--line); padding: 48px 0 54px; }
+        .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+        h2 { font-size: 28px; letter-spacing: -.045em; font-weight: 550; margin: 0; }
+        .section-head p { margin: 0; font-size: 14px; color: var(--muted); }
+        .steps { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; padding: 0; margin: 0; }
+        .steps li { padding: 0 24px; border-left: 1px solid var(--line); }
+        .steps li:first-child { padding-left: 0; border-left: none; }
+        .steps li:last-child { padding-right: 0; }
+        .step-index { color: var(--accent); font-size: 14px; display: block; margin-bottom: 16px; }
+        h3 { font-weight: 550; font-size: 18px; letter-spacing: -.02em; margin: 0 0 8px; }
+        .steps p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+        .terminal { margin-bottom: 56px; border: 1px solid var(--line); border-radius: 10px; background: #0a1017; overflow: hidden; }
+        .terminal-head { padding: 15px 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+        .terminal-label { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 12px; }
+        .terminal-label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #63788e; box-shadow: 14px 0 #43586e, 28px 0 #293b4e; margin-right: 28px; }
+        .copy { padding: 5px 12px; border: 1px solid #ffffff26; background: transparent; color: #d5e0eb; border-radius: 4px; font-size: 14px; }
+        .copy:hover { background: var(--surface); }
+        .terminal-body { padding: 25px 24px; overflow-x: auto; }
+        .command { margin: 0; white-space: pre; font-size: 16px; }
+        .prompt { color: #64829c; user-select: none; margin-right: 14px; }
+        .command code { color: var(--accent); }
+        .terminal-caption { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+        .feedback { margin: 0; padding: 0 24px; color: var(--accent); font-size: 14px; }
+        .feedback:not(:empty) { padding-bottom: 20px; }
+        footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; border-top: 1px solid var(--line); padding: 24px 0 32px; font-size: 14px; color: var(--muted); }
+        footer strong { color: var(--text); font-weight: 500; }
+        @media (max-width: 960px) { .shell { padding: 0 32px; } .hero { gap: 28px; } h1 { font-size: 68px; } .header-note { font-size: 12px; } .steps li { padding: 0 16px; } }
+        @media (max-width: 720px) { .terminal-head { flex-wrap: wrap; } .shell { padding: 0 24px; } header { min-height: 80px; } .header-note { max-width: 130px; text-align: right; } .hero { grid-template-columns: 1fr; padding: 48px 0; gap: 40px; } h1 { font-size: clamp(54px, 13vw, 80px); } .intro { max-width: 460px; } .visual { max-width: 480px; width: 100%; justify-self: center; } .section-head { display: block; } .section-head p { margin-top: 8px; } .steps { grid-template-columns: 1fr 1fr; gap: 28px 20px; } .steps li { padding: 0; border: 0; } .step-index { margin-bottom: 8px; } footer { align-items: flex-start; flex-direction: column; gap: 6px; } }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } .packet { display: none; } }
+      </style>
+    </head>
+    <body>
+      <div class="shell">
+        <header>
+          <a class="brand" href="#" aria-label="App 2, home">
+            <svg viewBox="0 0 30 34" fill="none" aria-hidden="true"><path d="M15 2 28 9.5v15L15 32 2 24.5v-15L15 2Z" stroke="currentColor" stroke-width="1.5"/><path d="m2 9.5 13 7.7 13-7.7M15 17.2V32M8.5 5.8l13 7.5v7.5" stroke="currentColor" stroke-width="1.5"/></svg>
+            app2<span class="muted">.</span>
+          </a>
+          <div class="header-note mono">INCEPTION OF THINGS <span>/ 42</span></div>
+        </header>
+        <main>
+          <section class="hero" aria-labelledby="hero-title">
+            <div>
+              <p class="kicker eyebrow mono">Application 02</p>
+              <h1 id="hero-title">Hello,<br><em>scale.</em></h1>
+              <p class="intro">One application. Three replicas.<br>Behind a single address, Kubernetes keeps three copies of this page ready to serve your next request.</p>
+              <a class="cta" href="#journey">Explore the journey</a>
+              <div class="hero-meta mono"><span>Kubernetes</span><span>3 replicas</span><span>Nginx</span></div>
+            </div>
+            <div class="visual" role="img" aria-label="Diagram: an HTTP request reaches the Ingress, passes through the Service, then arrives at one of three Nginx pods inside the K3s cluster.">
+              <div class="visual-top mono"><span>ONE SERVICE, THREE REPLICAS</span><b>APP 02</b></div>
+              <svg class="diagram" viewBox="0 0 460 340" fill="none" aria-hidden="true">
+                <path d="M230 63v195" stroke="#79cfff" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="4 6"/>
+                <circle class="packet" cx="230" cy="78" r="4" fill="#79cfff"/>
+                <path d="m230 76-128 74 128 74 128-74-128-74Z" fill="#142333" stroke="#87bbdc" stroke-opacity=".45"/>
+                <path d="m102 150 128 74 128-74v27l-128 74-128-74v-27Z" fill="#1a3043" stroke="#87bbdc" stroke-opacity=".35"/>
+                <path d="M230 224v27" stroke="#87bbdc" stroke-opacity=".35"/>
+                <path d="m230 139-86 50 86 50 86-50-86-50Z" fill="#2d4a62" stroke="#79cfff" stroke-opacity=".5"/>
+                <path d="m144 189 86 50 86-50v28l-86 50-86-50v-28Z" fill="#20364b" stroke="#79cfff" stroke-opacity=".4"/>
+                <path d="M230 239v28" stroke="#79cfff" stroke-opacity=".4"/>
+                <path d="m230 203-45 26 45 26 45-26-45-26Z" fill="#79cfff"/>
+                <path d="m185 229 45 26 45-26v31l-45 26-45-26v-31Z" fill="#4ba1d1"/>
+                <path d="M230 255v31" stroke="#0e151d" stroke-opacity=".3"/>
+                <rect x="174" y="27" width="112" height="32" rx="16" fill="#172230" stroke="#ffffff30"/>
+                <text x="230" y="48" text-anchor="middle" fill="#dceaf5" font-size="13" font-family="monospace">HTTP request</text>
+                <path d="M320 125h43M317 202h46M278 265h85" stroke="#87bbdc" stroke-opacity=".5"/>
+                <text x="369" y="129" fill="#c5d6e5" font-size="13" font-family="monospace">Ingress</text>
+                <text x="369" y="206" fill="#c5d6e5" font-size="13" font-family="monospace">Service</text>
+                <text x="369" y="269" fill="#79cfff" font-size="13" font-family="monospace">Pod</text>
+                <text x="230" y="319" text-anchor="middle" fill="#a5b5c5" font-size="12" letter-spacing="3" font-family="monospace">K3S CLUSTER</text>
+              </svg>
+              <div class="visual-bottom mono"><span>Destination</span><span>app2.com</span></div>
+            </div>
+          </section>
+          <section class="route" id="journey" aria-labelledby="route-title">
+            <div class="section-head"><h2 id="route-title">Three pods. One address.</h2><p>The same journey, ready to scale.</p></div>
+            <ol class="steps">
+              <li><span class="step-index mono">01 / BROWSER</span><h3>You request.</h3><p>Your browser sends an HTTP request for app2.com to the virtual machine.</p></li>
+              <li><span class="step-index mono">02 / INGRESS</span><h3>Traefik routes.</h3><p>The hostname matches a routing rule, directing the request to the right Service.</p></li>
+              <li><span class="step-index mono">03 / SERVICE</span><h3>The Service connects.</h3><p>The Service provides one stable endpoint and forwards each connection to an available application pod.</p></li>
+              <li><span class="step-index mono">04 / CONTAINER</span><h3>Nginx responds.</h3><p>One of the three Nginx replicas serves the HTML mounted from the ConfigMap. Same page, whichever pod receives the request.</p></li>
+            </ol>
+          </section>
+          <section class="terminal" aria-label="Test the application from a terminal">
+            <div class="terminal-head"><span class="terminal-label mono">Your turn</span><button class="copy" type="button" id="copy-button">Copy command</button></div>
+            <div class="terminal-body"><p class="command mono"><span class="prompt" aria-hidden="true">$</span><code id="command">curl -i http://app2.com</code></p><p class="terminal-caption">Run on your Mac, with app2.com configured in /etc/hosts.</p></div>
+            <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+          </section>
+        </main>
+        <footer><span><strong>App 2.</strong> Same page. More possibilities.</span><span class="mono">Vagrant + K3s + Nginx</span></footer>
+      </div>
+      <script>
+        const button = document.getElementById('copy-button');
+        const feedback = document.getElementById('feedback');
+        button.addEventListener('click', async () => {
+          const command = document.getElementById('command').textContent;
+          let field;
+          try {
+            if (window.isSecureContext && navigator.clipboard) {
+              await navigator.clipboard.writeText(command);
+            } else {
+              field = document.createElement('textarea');
+              field.value = command;
+              field.style.cssText = 'position:fixed;left:-9999px;top:0;';
+              field.setAttribute('readonly', '');
+              document.body.appendChild(field);
+              field.select();
+              if (!document.execCommand('copy')) throw new Error('copy failed');
+            }
+            feedback.textContent = 'Command copied. Paste it into your terminal.';
+          } catch {
+            feedback.textContent = 'Select the command to copy it manually.';
+          } finally {
+            if (field) field.remove();
+            button.focus();
+          }
+        });
+      </script>
+    </body>
+    </html>
